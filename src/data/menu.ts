@@ -8,11 +8,13 @@
  * URL per service and one factual description line per service.
  */
 import { SERVICES, AREAS, MATRIX_MENU_SERVICE_SLUGS } from "./satelliteMatrix";
+import { MEGA_MENU_AREA_DETAILS } from "./megaMenuData";
 
 export interface MegaAreaLink {
   label: string;
   path: string;
   title: string;
+  tooltip: string;
 }
 
 export interface MegaService {
@@ -73,11 +75,15 @@ export const MEGA_SERVICES: MegaService[] = MATRIX_MENU_SERVICE_SLUGS.map((slug)
     hubTitle: `${svc.display} — Dr. Arefin, Dhaka`,
     description: DESCRIPTIONS[slug],
     areaCount: AREAS.length,
-    areas: AREAS.map((area) => ({
-      label: `${svc.display} in ${area.display}`,
-      path: `/treatment/${slug}-in-${area.slug}/`,
-      title: `${svc.display} in ${area.display}, ${area.city} — Dr. Arefin`,
-    })),
+    areas: AREAS.map((area) => {
+      const detail = MEGA_MENU_AREA_DETAILS[slug]?.[area.slug];
+      return {
+        label: detail?.label ?? `${svc.display} in ${area.display}`,
+        path: `/treatment/${slug}-in-${area.slug}/`,
+        title: detail?.title ?? `${svc.display} in ${area.display}, ${area.city} — Dr. Arefin`,
+        tooltip: detail?.tooltip ?? `Consult Dr. M Arefin for ${svc.display.toLowerCase()} in ${area.display}.`,
+      };
+    }),
   };
 }).filter((s) => Boolean(s.hub));
 

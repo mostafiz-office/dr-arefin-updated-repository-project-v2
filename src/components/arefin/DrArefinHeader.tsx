@@ -333,14 +333,18 @@ const NavItemLink = ({
                 <span className="arefin-mega-areas-label">Areas We Serve</span>
                 <ul className="arefin-mega-areas">
                   {activeService.areas.map((area) => (
-                    <li key={area.path}>
+                    <li key={area.path} className="arefin-mega-area-item">
                       <Link
                         to={area.path}
                         title={area.title}
+                        data-tooltip={area.tooltip}
                         onClick={() => setOpenDropdown(null)}
                         className="arefin-mega-area-link"
                       >
-                        {area.label}
+                        <span className="arefin-mega-area-text">{area.label}</span>
+                        <span className="arefin-mega-tooltip" role="tooltip" aria-hidden="true">
+                          {area.tooltip}
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -437,6 +441,7 @@ const MobileMegaSubmenu = () => {
                     key={area.path}
                     to={area.path}
                     title={area.title}
+                    data-tooltip={area.tooltip}
                     className="arefin-mobile-link arefin-mega-mobile-area border-l border-slate-200 px-3 py-2 text-[13px] text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-r-lg"
                   >
                     {area.label}
