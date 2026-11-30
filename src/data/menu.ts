@@ -14,7 +14,6 @@ export interface MegaAreaLink {
   label: string;
   path: string;
   title: string;
-  tooltip: string;
 }
 
 export interface MegaService {
@@ -81,7 +80,6 @@ export const MEGA_SERVICES: MegaService[] = MATRIX_MENU_SERVICE_SLUGS.map((slug)
         label: detail?.label ?? `${svc.display} in ${area.display}`,
         path: `/treatment/${slug}-in-${area.slug}/`,
         title: detail?.title ?? `${svc.display} in ${area.display}, ${area.city} — Dr. Arefin`,
-        tooltip: detail?.tooltip ?? `Consult Dr. M Arefin for ${svc.display.toLowerCase()} in ${area.display}.`,
       };
     }),
   };

@@ -337,14 +337,10 @@ const NavItemLink = ({
                       <Link
                         to={area.path}
                         title={area.title}
-                        data-tooltip={area.tooltip}
                         onClick={() => setOpenDropdown(null)}
                         className="arefin-mega-area-link"
                       >
-                        <span className="arefin-mega-area-text">{area.label}</span>
-                        <span className="arefin-mega-tooltip" role="tooltip" aria-hidden="true">
-                          {area.tooltip}
-                        </span>
+                        {area.label}
                       </Link>
                     </li>
                   ))}
@@ -441,7 +437,6 @@ const MobileMegaSubmenu = () => {
                     key={area.path}
                     to={area.path}
                     title={area.title}
-                    data-tooltip={area.tooltip}
                     className="arefin-mobile-link arefin-mega-mobile-area border-l border-slate-200 px-3 py-2 text-[13px] text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-r-lg"
                   >
                     {area.label}
