@@ -378,10 +378,12 @@ const ContactDark = () => {
             <Reveal delay={150} className="lg:col-span-2">
               <div className="flex flex-col gap-4 sm:gap-6 h-full">
                 <div className="contact-chamber-card contact-info-card arefin-card arefin-card-hover">
-                  <div className="contact-info-icon-wrap mb-1">
-                    <MapPin className="h-6 w-6" aria-hidden />
+                  <div className="flex items-center gap-3.5 mb-1">
+                    <div className="contact-info-icon-wrap shrink-0">
+                      <MapPin className="h-6 w-6" aria-hidden />
+                    </div>
+                    <h3 className="contact-info-title">Popular Medical College Hospital</h3>
                   </div>
-                  <h3 className="contact-info-title">Popular Medical College Hospital</h3>
                   <p className="contact-info-text">
                     Room-304 (Building-06) &amp; Room-302 (Building-03)
                   </p>
@@ -401,10 +403,12 @@ const ContactDark = () => {
                 </div>
 
                 <div className="contact-chamber-card contact-info-card arefin-card arefin-card-hover">
-                  <div className="contact-info-icon-wrap mb-1">
-                    <Clock className="h-6 w-6" aria-hidden />
+                  <div className="flex items-center gap-3.5 mb-1">
+                    <div className="contact-info-icon-wrap shrink-0">
+                      <Clock className="h-6 w-6" aria-hidden />
+                    </div>
+                    <h3 className="contact-info-title">Visiting Hours</h3>
                   </div>
-                  <h3 className="contact-info-title">Visiting Hours</h3>
                   <p className="contact-info-text">Saturday – Thursday</p>
                   <p className="contact-info-text">5:00 PM – 9:00 PM</p>
                   <p className="contact-info-text contact-info-muted">Friday: Closed</p>
@@ -584,16 +588,16 @@ const ContactDark = () => {
         /* ── Contact info cards: LIGHT cards on DARK section (Surface Elevation Rule) ── */
         .arefin .contact-info-card {
           padding: 1.5rem 1.25rem;
-          text-align: center;
+          text-align: left;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          align-items: flex-start;
           gap: 0.625rem;
           height: 100%;
           border-radius: 1rem;
         }
         @media (min-width: 640px) {
-          .arefin .contact-info-card { padding: 2rem; gap: 0.75rem; min-height: 240px; }
+          .arefin .contact-info-card { padding: 1.75rem 2rem; gap: 0.75rem; min-height: 220px; }
         }
         .arefin.dark .contact-info-band .contact-info-card {
           background: hsl(0 0% 97%);
@@ -725,30 +729,34 @@ const ContactDark = () => {
         .arefin .contact-select option { background: hsl(0 0% 10%); color: hsl(0 0% 96%); }
         .arefin .contact-textarea { resize: vertical; min-height: 120px; }
 
-        /* Submit button — white background, black text and icon preserved */
-        .arefin .contact-submit-btn {
-          background: #ffffff !important;
-          border: 1px solid #ffffff !important;
-          color: #000000 !important;
+        /* Submit button inside dark .contact-form card — dark-surface 5px L-to-R green wipe (overrides outer mint-band tokens) */
+        .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn {
           gap: 0.5rem;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+          background: transparent;
+          border: 1.5px solid #ffffff;
+          border-radius: 5px;
+          color: #ffffff;
         }
-        .arefin .contact-submit-btn:hover {
-          background: hsl(0 0% 92%) !important;
-          border-color: hsl(0 0% 92%) !important;
-          color: #000000 !important;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14) !important;
+        .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn::before {
+          background: hsl(var(--primary-bright));
         }
-        .arefin .contact-submit-btn svg {
-          color: #000000 !important;
-          transition: transform 240ms ease;
+        .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn:hover:not(:disabled),
+        .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn:focus-visible:not(:disabled) {
+          background: transparent;
+          border-color: hsl(var(--primary-bright));
+          color: #000000;
         }
-        .arefin .contact-submit-btn:hover svg {
-          color: #000000 !important;
+        .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn svg {
+          color: #ffffff;
+          transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 240ms ease;
+        }
+        .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn:hover:not(:disabled) svg,
+        .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn:focus-visible:not(:disabled) svg {
+          color: #000000;
           transform: translateX(2px);
         }
         .arefin .contact-submit-btn:focus-visible {
-          outline: 2px solid #ffffff;
+          outline: 2px solid hsl(var(--primary-bright));
           outline-offset: 4px;
         }
         .arefin .contact-submit-btn:disabled { opacity: 0.7; cursor: wait; }

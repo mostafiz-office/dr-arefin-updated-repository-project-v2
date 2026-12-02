@@ -1,6 +1,7 @@
 import { HeartHandshake, GraduationCap, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import SeoLink from "@/components/arefin/SeoLink";
+import { ExpandableCardText } from "@/components/arefin/ExpandableCardText";
 
 interface Item {
   icon: typeof HeartHandshake;
@@ -121,16 +122,20 @@ const InitiativesV04LightA = () => {
                 key={it.title}
                 className={`init-a-card hero-anim-fade-up ${delays[i]} group`}
               >
-                <div className="init-a-icon-wrap" aria-hidden="true">
-                  <Icon className="w-6 h-6 init-a-icon" strokeWidth={1.5} />
+                <div className="flex items-center gap-3 mb-3.5">
+                  <div className="init-a-icon-wrap" aria-hidden="true">
+                    <Icon className="w-6 h-6 init-a-icon" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="init-a-title font-arefin-heading">
+                    <SeoLink to={it.href} title={it.titleAttr} className="init-a-title-link">
+                      {it.title}
+                    </SeoLink>
+                  </h3>
                 </div>
                 <span aria-hidden="true" className="init-a-bar" />
-                <h3 className="init-a-title font-arefin-heading">
-                  <SeoLink to={it.href} title={it.titleAttr} className="init-a-title-link">
-                    {it.title}
-                  </SeoLink>
-                </h3>
-                <p className="init-a-desc">{it.desc}</p>
+                <ExpandableCardText className="init-a-desc" lines={3} tone="dark">
+                  {it.desc}
+                </ExpandableCardText>
               </article>
             );
           })}

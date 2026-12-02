@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
+import { renderTreatmentProcessEmblem } from "./TreatmentProcessEmblems";
 
 /**
  * TreatmentProcessSticky — DesignMonks "Our Work Process" replica.
@@ -279,73 +280,8 @@ const HEADER_BY_VARIANT: Record<TreatmentProcessVariant, SectionHeader> = {
 
 const STICKY_TOP = 120; // px — where each card pins
 
-/* ───────────────────── Glassmorphism visuals ───────────────────── */
-
-const GlassDiagnosis = () => (
-  <div className="tp-glass tp-glass--diagnosis" aria-hidden="true">
-    <div className="tp-glass-orb" />
-    <svg viewBox="0 0 64 64" className="tp-glass-icon">
-      <path
-        d="M20 14v14a12 12 0 0024 0V14"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <circle cx="44" cy="42" r="6" fill="none" stroke="currentColor" strokeWidth="3" />
-      <path d="M44 48v6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  </div>
-);
-
-const GlassPlanning = () => (
-  <div className="tp-glass tp-glass--planning" aria-hidden="true">
-    <div className="tp-glass-card tp-glass-card--1" />
-    <div className="tp-glass-card tp-glass-card--2" />
-    <div className="tp-glass-card tp-glass-card--3" />
-  </div>
-);
-
-const GlassSurgery = () => (
-  <div className="tp-glass tp-glass--surgery" aria-hidden="true">
-    <div className="tp-glass-orb" />
-    <svg viewBox="0 0 64 64" className="tp-glass-icon">
-      <path
-        d="M14 50l24-24 6 6-24 24z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path d="M44 26l6-6-2-6-6 2-4 4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-    </svg>
-  </div>
-);
-
-const GlassRecovery = () => (
-  <div className="tp-glass tp-glass--recovery" aria-hidden="true">
-    <div className="tp-glass-orb" />
-    <svg viewBox="0 0 64 64" className="tp-glass-icon">
-      <path
-        d="M32 12l16 6v12c0 12-8 20-16 22-8-2-16-10-16-22V18z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path d="M24 32l6 6 12-12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  </div>
-);
-
-const renderGlass = (kind: Step["glass"]) => {
-  switch (kind) {
-    case "diagnosis": return <GlassDiagnosis />;
-    case "planning": return <GlassPlanning />;
-    case "surgery": return <GlassSurgery />;
-    case "recovery": return <GlassRecovery />;
-  }
-};
+/* ───────────────────── Per-step right visual medallion helper ───────────────────── */
+/* Rendered via renderTreatmentProcessEmblem(variant, index) inside a fluted emerald glass panel. */
 
 /* ───────────────────── Per-step rail icons ───────────────────── */
 /* Hand-tuned medical glyphs, 28px, 1.8 stroke for crisp readability inside
@@ -775,7 +711,13 @@ const TreatmentProcessSticky = ({
                       })}
                     </div>
                   </div>
-                  <div className="tp-card-visual">{renderGlass(step.glass)}</div>
+                  <div className="tp-card-visual">
+                    <div className={`tp-glass tp-glass--${step.glass}`} aria-hidden="true">
+                      <div className="tp-glass-flutes" />
+                      <div className="tp-glass-glow" />
+                      {renderTreatmentProcessEmblem(variant, i)}
+                    </div>
+                  </div>
                 </article>
               </div>
             ))}

@@ -18,6 +18,7 @@ import TestimonialsSection from "@/components/arefin/TestimonialsSection";
 import TreatmentProcessSticky from "@/components/arefin/TreatmentProcessSticky";
 import FAQAccordion from "@/components/arefin/FAQAccordion";
 import { getFaqsBySlugs } from "@/data/faqRegistry";
+import { ExpandableCardText } from "@/components/arefin/ExpandableCardText";
 
 /* ── Real clinical images ── */
 import heroBg from "@/assets/gallery/hepatobiliary-open-surgery-best-surgeon-team-dhaka.webp";
@@ -272,19 +273,25 @@ const LiverSurgeryDark = () => {
                 {whyChoose.map((item, i) => (
                   <Reveal key={item.title} delay={200 + i * 80} className="h-full">
                     <div className="liver-why-card arefin-card-hover rounded-xl p-5 h-full">
-                      <item.icon className="h-6 w-6 text-primary-light mb-3" />
-                      <h3 className="liver-why-title text-base font-semibold mb-2">
-                        {item.titleHref ? (
-                          <Link to={item.titleHref} title={item.titleAlt ?? item.title} className="liver-card-title-link">
-                            {item.title}
-                          </Link>
-                        ) : (
-                          item.title
-                        )}
-                      </h3>
-                      <p
+                      <div className="flex items-center gap-3 mb-2.5">
+                        <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10">
+                          <item.icon className="h-5 w-5 text-primary-light" aria-hidden="true" />
+                        </span>
+                        <h3 className="liver-why-title text-base font-semibold leading-snug">
+                          {item.titleHref ? (
+                            <Link to={item.titleHref} title={item.titleAlt ?? item.title} className="liver-card-title-link">
+                              {item.title}
+                            </Link>
+                          ) : (
+                            item.title
+                          )}
+                        </h3>
+                      </div>
+                      <ExpandableCardText
                         className="liver-why-body text-sm leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: item.body }}
+                        lines={3}
+                        tone="light"
+                        html={item.body}
                       />
                     </div>
                   </Reveal>

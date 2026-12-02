@@ -1,5 +1,6 @@
 import { Activity, Stethoscope, HeartPulse, Microscope, ClipboardCheck, ShieldCheck, ArrowRight, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ExpandableCardText } from "@/components/arefin/ExpandableCardText";
 
 interface Service {
   icon: LucideIcon;
@@ -88,35 +89,40 @@ const ServicesV04LightC = () => {
                   WebkitBackdropFilter: "blur(12px)",
                 }}
               >
-                {/* Icon disc */}
-                <div
-                  className="services-c-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%)",
-                    boxShadow: "0 10px 24px -10px hsl(var(--primary) / 0.55)",
-                  }}
-                >
-                  <Icon
-                    className="w-6 h-6"
-                    style={{ color: "hsl(var(--primary-foreground))" }}
-                    strokeWidth={1.7}
-                    aria-hidden
-                  />
+                {/* Icon + Title horizontal flex row */}
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div
+                    className="services-c-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%)",
+                      boxShadow: "0 10px 24px -10px hsl(var(--primary) / 0.55)",
+                    }}
+                  >
+                    <Icon
+                      className="w-6 h-6"
+                      style={{ color: "hsl(var(--primary-foreground))" }}
+                      strokeWidth={1.7}
+                      aria-hidden
+                    />
+                  </div>
+
+                  <h3
+                    className="services-c-title font-arefin-heading text-xl font-semibold leading-snug"
+                  >
+                    {s.title}
+                  </h3>
                 </div>
 
-                {/* Title */}
-                <h3
-                  className="services-c-title font-arefin-heading text-xl font-semibold mb-3 leading-snug"
-                >
-                  {s.title}
-                </h3>
-
                 {/* Description */}
-                <p
-                  className="services-c-desc text-sm mb-5"
-                  dangerouslySetInnerHTML={{ __html: renderBold(s.desc) }}
-                />
+                <div className="mb-5">
+                  <ExpandableCardText
+                    className="services-c-desc text-sm"
+                    lines={3}
+                    tone="dark"
+                    html={renderBold(s.desc)}
+                  />
+                </div>
 
                 {/* Keyword chips */}
                 <div className="flex flex-nowrap gap-1.5 mb-6">
@@ -182,9 +188,9 @@ const ServicesV04LightC = () => {
            Do not redefine .services-c-card border / box-shadow here — it would
            override the soft dark Atto drop shadow with a custom green-tinted one. */
 
-        /* Title: green + sharp shadow on card hover */
+        /* Title: crisp white on dark card surface, green + sharp shadow on card hover */
         .arefin .services-c-title {
-          color: hsl(var(--foreground));
+          color: hsl(0 0% 96%);
           transition: color 280ms cubic-bezier(0.22, 1, 0.36, 1),
                       text-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
         }

@@ -19,6 +19,7 @@ import DrArefinHeader from "@/components/arefin/DrArefinHeader";
 import DrArefinFooter from "@/components/arefin/DrArefinFooter";
 import TimelineV2 from "@/components/arefin/timeline-variations/TimelineV2";
 import FAQAccordion from "@/components/arefin/FAQAccordion";
+import { ExpandableCardText } from "@/components/arefin/ExpandableCardText";
 
 import { getFaqsByCategory } from "@/data/faqRegistry";
 import darkLogo from "@/assets/dr-arefin-logo-dark.webp";
@@ -455,8 +456,8 @@ const AboutDark = () => {
               <Reveal key={p.title} delay={120 + i * 100} className="h-full">
                 <article className="about-pillar-light-card p-5 sm:p-7 md:p-8 rounded-2xl h-full">
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="about-pillar-light-icon inline-flex items-center justify-center w-12 h-12 rounded-xl">
-                      <p.icon className="h-6 w-6" />
+                    <span className="about-pillar-light-icon shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-xl">
+                      <p.icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <h3 className="about-pillar-light-title text-fluid-h4 font-semibold leading-snug">
                       <Link to={p.to} title={p.linkTitle} className="about-pillar-light-title-link">
@@ -464,9 +465,9 @@ const AboutDark = () => {
                       </Link>
                     </h3>
                   </div>
-                  <p className="about-pillar-light-body text-fluid-body leading-relaxed">
+                  <ExpandableCardText className="about-pillar-light-body text-fluid-body leading-relaxed" lines={3} tone="light">
                     {p.body}
-                  </p>
+                  </ExpandableCardText>
                 </article>
               </Reveal>
             ))}
@@ -511,8 +512,8 @@ const AboutDark = () => {
               <Reveal key={vm.label} delay={100 + i * 120} className="h-full">
                 <article className="vm-card-dark p-5 sm:p-7 md:p-9 rounded-2xl h-full">
                   <div className="flex items-center gap-4 mb-5">
-                    <span className="vm-card-dark-icon inline-flex items-center justify-center w-12 h-12 rounded-xl">
-                      <vm.icon className="h-6 w-6" />
+                    <span className="vm-card-dark-icon shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-xl">
+                      <vm.icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <h3 className="vm-card-dark-title text-fluid-h3 font-semibold">
                       <Link to={vm.to} title={vm.linkTitle} className="about-vm-title-link">
@@ -520,9 +521,9 @@ const AboutDark = () => {
                       </Link>
                     </h3>
                   </div>
-                  <p className="vm-card-dark-body text-fluid-body leading-relaxed">
+                  <ExpandableCardText className="vm-card-dark-body text-fluid-body leading-relaxed" lines={3} tone="dark">
                     {vm.body}
-                  </p>
+                  </ExpandableCardText>
                 </article>
               </Reveal>
             ))}

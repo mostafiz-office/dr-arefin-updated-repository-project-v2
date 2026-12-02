@@ -125,13 +125,13 @@ const HeroV04InteractiveOrgans = () => {
               <Link to="/popular-medical-college-hospital/" className="hero-p-link">Popular Medical College Hospital</Link>, Dhanmondi.
             </p>
 
-            <div className="hero-anim-fade-up hero-d-300 flex flex-col sm:flex-row gap-3">
+            <div className="hero-anim-fade-up hero-d-300 hero-cta-group-wipe flex flex-col sm:flex-row gap-3">
               <a
                 href="https://client.rasia.pro/best-gallblader-book-appointment"
                 aria-label="Book an appointment with Dr. Arefin"
                 className="hero-cta-primary is-green"
               >
-                Book an Appointment
+                <span className="hero-cta-label">Book an Appointment</span>
                 <ArrowRight className="hero-cta-icon" />
               </a>
               <a
@@ -140,7 +140,7 @@ const HeroV04InteractiveOrgans = () => {
                 className="hero-cta-secondary"
               >
                 <Phone className="hero-cta-icon-sm" />
-                Call Now
+                <span className="hero-cta-label">Call Now</span>
               </a>
             </div>
 

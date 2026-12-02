@@ -348,11 +348,45 @@ const GalleryImageDetailDark = () => {
         .gid-description { color: hsl(var(--foreground)); margin: 0 0 32px; max-width: 78ch; }
 
         .gid-pager { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid hsl(var(--border)); }
-        .gid-pager-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid hsl(var(--border)); color: hsl(var(--foreground)); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-        .gid-pager-link:hover { border-color: hsl(var(--primary-bright)); color: hsl(var(--primary-bright)); }
+        .arefin .gid-pager-link {
+          position: relative; overflow: hidden; isolation: isolate; background-clip: padding-box;
+          display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+          border-radius: 5px; border: 1.5px solid hsl(0 0% 100% / 0.35);
+          background: transparent; color: hsl(var(--foreground));
+          text-decoration: none; font-size: 0.9rem; font-weight: 600;
+          transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .arefin .gid-pager-link::before {
+          content: ""; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+          background: hsl(var(--primary-bright)); z-index: -1;
+          transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .arefin .gid-pager-link:hover, .arefin.dark .gid-pager-link:hover,
+        .arefin .gid-pager-link:focus-visible, .arefin.dark .gid-pager-link:focus-visible {
+          border-color: hsl(var(--primary-bright)); color: #000000; text-shadow: none;
+        }
+        .arefin .gid-pager-link:hover::before, .arefin.dark .gid-pager-link:hover::before,
+        .arefin .gid-pager-link:focus-visible::before, .arefin.dark .gid-pager-link:focus-visible::before { width: 100%; }
         .gid-pager-link--next { margin-left: auto; }
-        .gid-pager-back { padding: 10px 18px; border-radius: 999px; background: hsl(var(--primary-bright)); color: hsl(0 0% 100%); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-        .gid-pager-back:hover { background: hsl(var(--primary-darker)); }
+        .arefin .gid-pager-back {
+          position: relative; overflow: hidden; isolation: isolate;
+          display: inline-flex; align-items: center; justify-content: center;
+          padding: 10px 18px; border-radius: 5px; border: none;
+          background: #ffffff; color: #000000;
+          text-decoration: none; font-weight: 700; font-size: 0.9rem;
+          transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .arefin .gid-pager-back::before {
+          content: ""; position: absolute; inset: -1px; width: 0%;
+          background: hsl(var(--primary-darker)); z-index: -1;
+          transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .arefin .gid-pager-back:hover, .arefin.dark .gid-pager-back:hover,
+        .arefin .gid-pager-back:focus-visible, .arefin.dark .gid-pager-back:focus-visible {
+          color: #ffffff; text-shadow: none;
+        }
+        .arefin .gid-pager-back:hover::before, .arefin.dark .gid-pager-back:hover::before,
+        .arefin .gid-pager-back:focus-visible::before, .arefin.dark .gid-pager-back:focus-visible::before { width: calc(100% + 2px); }
       `}</style>
     </div>
   );

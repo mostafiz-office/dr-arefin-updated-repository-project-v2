@@ -991,18 +991,22 @@
     min-height: calc(1.5em * 2);
     text-align: left;
   }
-  /* Grouped dual-CTA in the Treatment mega menu — matches header pill vocabulary */
+  /* Grouped dual-CTA in the Treatment mega menu — standardized 5px + L-to-R wipe */
   .arefin-mega-dual-cta {
     display: inline-flex;
     align-items: stretch;
     flex-shrink: 0;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 5px;
+    border: none;
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    box-shadow: none;
   }
   .arefin-mega-dual-cta-send,
   .arefin-mega-dual-cta-call {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-clip: padding-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1013,56 +1017,96 @@
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none !important;
+    text-shadow: none !important;
     white-space: nowrap;
-    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .arefin-mega-dual-cta-send > svg,
+  .arefin-mega-dual-cta-call > svg {
+    position: relative;
+    z-index: 1;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .arefin-mega-dual-cta-send::before,
+  .arefin-mega-dual-cta-call::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: -1;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
   .arefin-mega-dual-cta-send {
-    background: hsl(var(--primary-bright));
+    background: transparent;
     color: #ffffff !important;
-    border-radius: 8px 0 0 8px;
+    border: 1.5px solid #ffffff;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
   }
   .arefin-mega-dual-cta-send > svg {
     color: #ffffff;
+    stroke: #ffffff;
   }
-  .arefin-mega-dual-cta-send:hover {
-    background: hsl(var(--primary-darker)) !important;
-    color: #ffffff !important;
+  .arefin-mega-dual-cta-send::before {
+    background: hsl(var(--primary-bright));
   }
-  .arefin-mega-dual-cta-send:active {
-    background: hsl(var(--primary-darker)) !important;
-    color: #ffffff !important;
-    filter: brightness(0.94);
+  .arefin-mega-dual-cta-send:hover,
+  .arefin-mega-dual-cta-send:focus-visible,
+  .arefin-mega-dual-cta-send:active,
+  .arefin.dark .arefin-mega-dual-cta-send:hover,
+  .arefin.dark .arefin-mega-dual-cta-send:focus-visible,
+  .arefin.dark .arefin-mega-dual-cta-send:active {
+    background: transparent !important;
+    border-color: hsl(var(--primary-bright)) !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+  .arefin-mega-dual-cta-send:hover > svg,
+  .arefin-mega-dual-cta-send:focus-visible > svg,
+  .arefin.dark .arefin-mega-dual-cta-send:hover > svg,
+  .arefin.dark .arefin-mega-dual-cta-send:focus-visible > svg {
+    color: #000000;
+    stroke: #000000;
   }
   .arefin-mega-dual-cta-call {
     background: #ffffff;
     color: #000000 !important;
-    border-radius: 0 8px 8px 0;
-    border-left: 1px solid rgba(0, 0, 0, 0.12);
+    border: none;
+    border-radius: 0 5px 5px 0;
   }
   .arefin-mega-dual-cta-call > svg {
     color: #000000;
+    stroke: #000000;
   }
-  .arefin-mega-dual-cta-call:hover {
-    background: #f3f4f6 !important;
-    color: #000000 !important;
+  .arefin-mega-dual-cta-call::before {
+    inset: -1px;
+    background: hsl(var(--arefin-cta-green, var(--primary-darker)));
   }
-  .arefin-mega-dual-cta-call:active {
-    background: #e5e7eb !important;
-    color: #000000 !important;
-  }
-  .arefin.dark .arefin-mega-dual-cta-send:hover,
-  .arefin.dark .arefin-mega-dual-cta-send:focus-visible,
-  .arefin.dark .arefin-mega-dual-cta-send:active {
-    background: hsl(var(--primary-darker)) !important;
-    color: #ffffff !important;
-    text-shadow: none !important;
-  }
+  .arefin-mega-dual-cta-call:hover,
+  .arefin-mega-dual-cta-call:focus-visible,
+  .arefin-mega-dual-cta-call:active,
   .arefin.dark .arefin-mega-dual-cta-call:hover,
   .arefin.dark .arefin-mega-dual-cta-call:focus-visible,
   .arefin.dark .arefin-mega-dual-cta-call:active {
-    background: #f3f4f6 !important;
-    color: #000000 !important;
+    background: #ffffff !important;
+    color: #ffffff !important;
     text-shadow: none !important;
+  }
+  .arefin-mega-dual-cta-call:hover > svg,
+  .arefin-mega-dual-cta-call:focus-visible > svg,
+  .arefin.dark .arefin-mega-dual-cta-call:hover > svg,
+  .arefin.dark .arefin-mega-dual-cta-call:focus-visible > svg {
+    color: #ffffff;
+    stroke: #ffffff;
+  }
+  .arefin-mega-dual-cta-send:hover::before,
+  .arefin-mega-dual-cta-send:focus-visible::before,
+  .arefin-mega-dual-cta-call:hover::before,
+  .arefin-mega-dual-cta-call:focus-visible::before {
+    transform: scaleX(1);
   }
   .arefin-mega-areas-label {
     display: block;
@@ -1159,35 +1203,51 @@
     font-weight: 500;
   }
   .arefin-similar-bar-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-clip: padding-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     height: 2.25rem;
     padding: 0 1.25rem;
-    border-radius: 999px;
-    background: hsl(var(--primary-bright));
-    color: #000000;
+    border-radius: 5px;
+    border: 1.5px solid #ffffff;
+    background: transparent;
+    color: #ffffff;
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
+    text-shadow: none;
     white-space: nowrap;
-    transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .arefin-similar-bar-btn:hover {
-    background: hsl(var(--primary-darker));
-    color: #ffffff;
+  .arefin-similar-bar-btn::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: hsl(var(--primary-bright));
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: -1;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
-  /* Hover-contrast lock (same pattern as the mega buttons): the global
-     dark rule .arefin.dark a:hover (0,3,1) repainted this button's text
-     bright green on the darker-green hover background — no contrast.
-     This (0,4,0) lock wins it back to white-on-dark-green, and drops the
-     global hover text-shadow, which has no place on a pill button. */
+  .arefin-similar-bar-btn:hover,
   .arefin.dark .arefin-similar-bar-btn:hover,
   .arefin.dark .arefin-similar-bar-btn:focus-visible,
   .arefin.dark .arefin-similar-bar-btn:active {
-    background: hsl(var(--primary-darker));
-    color: #ffffff;
+    background: transparent;
+    border-color: hsl(var(--primary-bright));
+    color: #000000;
     text-shadow: none;
+  }
+  .arefin-similar-bar-btn:hover::before,
+  .arefin.dark .arefin-similar-bar-btn:hover::before,
+  .arefin.dark .arefin-similar-bar-btn:focus-visible::before {
+    transform: scaleX(1);
   }
   .arefin-mega-trust {
     display: inline-flex;
@@ -1624,40 +1684,104 @@
     gap: 0.625rem;
   }
   .arefin-trust-strip-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-clip: padding-box;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.625rem 1.1rem;
-    border-radius: 999px;
+    border-radius: 5px;
     font-weight: 600;
     font-size: 0.9375rem;
     line-height: 1.2;
-    border: 1px solid transparent;
-    transition: background-color 180ms ease, color 180ms ease,
-      border-color 180ms ease, box-shadow 180ms ease;
+    border: 1.5px solid transparent;
+    text-shadow: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .arefin-trust-strip-btn > svg,
+  .arefin-trust-strip-btn > span {
+    position: relative;
+    z-index: 1;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .arefin-trust-strip-btn::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: -1;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
   .arefin-trust-strip-btn-primary,
   .arefin.dark .arefin-trust-strip-btn-primary {
+    background: transparent;
+    border-color: hsl(var(--primary-darker));
+    color: hsl(var(--primary-darker));
+  }
+  .arefin-trust-strip-btn-primary > svg,
+  .arefin.dark .arefin-trust-strip-btn-primary > svg {
+    color: hsl(var(--primary-darker));
+    stroke: hsl(var(--primary-darker));
+  }
+  .arefin-trust-strip-btn-primary::before {
     background: hsl(var(--primary-bright));
-    color: hsl(0 0% 100%);
   }
   .arefin-trust-strip-btn-primary:hover,
-  .arefin.dark .arefin-trust-strip-btn-primary:hover {
-    background: hsl(var(--primary-darker));
-    color: hsl(0 0% 100%);
-    box-shadow: 4px 4px 0 0 rgb(var(--hover-shadow-ink));
+  .arefin-trust-strip-btn-primary:focus-visible,
+  .arefin.dark .arefin-trust-strip-btn-primary:hover,
+  .arefin.dark .arefin-trust-strip-btn-primary:focus-visible {
+    background: transparent;
+    border-color: hsl(var(--primary-bright));
+    color: #000000;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  .arefin-trust-strip-btn-primary:hover > svg,
+  .arefin-trust-strip-btn-primary:focus-visible > svg,
+  .arefin.dark .arefin-trust-strip-btn-primary:hover > svg,
+  .arefin.dark .arefin-trust-strip-btn-primary:focus-visible > svg {
+    color: #000000;
+    stroke: #000000;
   }
   .arefin-trust-strip-btn-secondary,
   .arefin.dark .arefin-trust-strip-btn-secondary {
-    background: transparent;
-    color: hsl(150 20% 18%);
-    border-color: hsl(150 20% 18% / 0.35);
+    background: #ffffff;
+    color: #0a0a0a;
+    border-color: hsl(150 20% 18% / 0.3);
+  }
+  .arefin-trust-strip-btn-secondary > svg,
+  .arefin.dark .arefin-trust-strip-btn-secondary > svg {
+    color: #0a0a0a;
+    stroke: #0a0a0a;
+  }
+  .arefin-trust-strip-btn-secondary::before {
+    background: hsl(var(--primary-darker));
   }
   .arefin-trust-strip-btn-secondary:hover,
-  .arefin.dark .arefin-trust-strip-btn-secondary:hover {
-    border-color: hsl(var(--primary-bright));
-    color: hsl(var(--primary-darker));
-    box-shadow: 4px 4px 0 0 rgb(var(--hover-shadow-ink));
+  .arefin-trust-strip-btn-secondary:focus-visible,
+  .arefin.dark .arefin-trust-strip-btn-secondary:hover,
+  .arefin.dark .arefin-trust-strip-btn-secondary:focus-visible {
+    background: #ffffff;
+    border-color: hsl(var(--primary-darker));
+    color: #ffffff;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  .arefin-trust-strip-btn-secondary:hover > svg,
+  .arefin-trust-strip-btn-secondary:focus-visible > svg,
+  .arefin.dark .arefin-trust-strip-btn-secondary:hover > svg,
+  .arefin.dark .arefin-trust-strip-btn-secondary:focus-visible > svg {
+    color: #ffffff;
+    stroke: #ffffff;
+  }
+  .arefin-trust-strip-btn:hover::before,
+  .arefin-trust-strip-btn:focus-visible::before {
+    transform: scaleX(1);
   }
 
   /* Nav item — center-grow underline + tight zero-blur text-shadow on hover.
@@ -1767,6 +1891,44 @@
   }
   .arefin-slide-btn:active {
     transform: scale(0.97);
+  }
+  .arefin section .arefin-slide-btn,
+  .arefin main .arefin-slide-btn,
+  .arefin footer .arefin-slide-btn {
+    border-radius: 5px !important;
+    isolation: isolate;
+    background-clip: padding-box;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .arefin section .arefin-slide-btn::before,
+  .arefin main .arefin-slide-btn::before,
+  .arefin footer .arefin-slide-btn::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: hsl(var(--primary-darker));
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: -1;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .arefin section .arefin-slide-btn:hover::before,
+  .arefin section .arefin-slide-btn:focus-visible::before,
+  .arefin main .arefin-slide-btn:hover::before,
+  .arefin main .arefin-slide-btn:focus-visible::before,
+  .arefin footer .arefin-slide-btn:hover::before,
+  .arefin footer .arefin-slide-btn:focus-visible::before {
+    transform: scaleX(1);
+  }
+  .arefin section .arefin-slide-btn:hover,
+  .arefin section .arefin-slide-btn:focus-visible,
+  .arefin main .arefin-slide-btn:hover,
+  .arefin main .arefin-slide-btn:focus-visible,
+  .arefin footer .arefin-slide-btn:hover,
+  .arefin footer .arefin-slide-btn:focus-visible {
+    box-shadow: none;
+    color: #ffffff;
   }
   .arefin-slide-btn:focus-visible {
     outline: none;
@@ -3119,14 +3281,14 @@
   box-shadow: var(--card-shadow-hover);
 }
 
-.arefin .init-a-icon-wrap { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: hsl(var(--card-icon-bg)); margin-bottom: 18px; transition: background-color 280ms ease; }
+.arefin .init-a-icon-wrap { width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: hsl(var(--card-icon-bg)); margin-bottom: 0; transition: background-color 280ms ease; }
 .arefin .init-a-icon { color: hsl(var(--card-icon-fg)); transition: color 280ms ease; }
 .arefin .group:hover .init-a-icon-wrap { background: hsl(var(--card-icon-bg-hover) / 0.15); }
 
-.arefin .init-a-bar { display: block; width: 24px; height: 2px; border-radius: 9999px; background: hsl(var(--primary)); margin-bottom: 14px; transition: width 320ms cubic-bezier(0.22,1,0.36,1); }
+.arefin .init-a-bar { display: block; width: 24px; height: 2px; border-radius: 9999px; background: hsl(var(--primary)); margin-bottom: 12px; transition: width 320ms cubic-bezier(0.22,1,0.36,1); }
 .arefin .group:hover .init-a-bar { width: 48px; }
 
-.arefin .init-a-title { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: hsl(0 0% 95%); margin-bottom: 12px; transition: color 280ms cubic-bezier(0.22,1,0.36,1), text-shadow 280ms cubic-bezier(0.22,1,0.36,1); }
+.arefin .init-a-title { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: hsl(0 0% 95%); margin-bottom: 0; transition: color 280ms cubic-bezier(0.22,1,0.36,1), text-shadow 280ms cubic-bezier(0.22,1,0.36,1); }
 .arefin .group:hover .init-a-title,
 .arefin .group:focus-within .init-a-title { color: hsl(var(--primary)); text-shadow: 1px 0.7px 0 rgb(var(--hover-shadow-ink) / 0.2); }
 /* T06 — title is a SeoLink: inherit color/weight, no underline; hover handled by .init-a-title above */
@@ -3347,12 +3509,57 @@
   .sss-stat-label { font-size: 0.66rem; }
 }
 
-.sss-cta { font-size: 0.85rem; font-weight: 600; color: var(--c-text); padding: 10px 20px; border: 1px solid var(--c-border); border-radius: 999px; width: fit-content; transition: background 280ms cubic-bezier(0.22,1,0.36,1), color 280ms cubic-bezier(0.22,1,0.36,1), box-shadow 280ms cubic-bezier(0.22,1,0.36,1), border-color 280ms cubic-bezier(0.22,1,0.36,1); }
+.sss-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c-text);
+  padding: 10px 20px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 5px;
+  background: transparent;
+  background-clip: padding-box;
+  width: fit-content;
+  text-shadow: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sss-cta > svg {
+  position: relative;
+  z-index: 1;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sss-cta::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: var(--c-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: -1;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
 .arefin .sss-card .sss-cta:hover,
 .arefin .sss-card .sss-cta:focus-visible,
 .arefin .sss-card:hover .sss-cta,
 .sss-cta:hover,
-.sss-card:hover .sss-cta { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); text-shadow: none; box-shadow: 0 4px 14px -4px hsl(0 0% 0% / 0.25); }
+.sss-card:hover .sss-cta {
+  background: transparent;
+  color: var(--c-bg);
+  border-color: var(--c-text);
+  text-shadow: none;
+  box-shadow: none;
+}
+.arefin .sss-card .sss-cta:hover::before,
+.arefin .sss-card .sss-cta:focus-visible::before,
+.arefin .sss-card:hover .sss-cta::before,
+.sss-cta:hover::before,
+.sss-card:hover .sss-cta::before {
+  transform: scaleX(1);
+}
 @media (max-width: 767px) { .sss-cta { font-size: 0.78rem; padding: 8px 16px; } }
 
 .sss-card-visual { display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -3943,10 +4150,10 @@
   border-color: hsl(var(--primary-darker));
 }
 
-/* ── Right-side glassmorphism visual ── */
+/* ── Right-side fluted emerald glass visual + bespoke circular medallion ── */
 .tp-card-visual {
   flex-shrink: 0;
-  width: 280px;
+  width: 316px;
   display: none;
   align-items: center;
   justify-content: center;
@@ -3958,75 +4165,77 @@
 
 .tp-glass {
   position: relative;
-  width: 240px;
-  height: 240px;
+  width: 100%;
+  height: 256px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 32px;
-  background: linear-gradient(135deg, hsl(0 0% 100% / 0.18), hsl(0 0% 100% / 0.04));
-  border: 1px solid hsl(0 0% 100% / 0.22);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  border-radius: 18px;
+  background: linear-gradient(155deg, #063524 0%, #031f15 52%, #02130d 100%);
+  border: 1px solid hsl(150 65% 78% / 0.22);
   box-shadow:
-    0 30px 60px -20px hsl(0 0% 0% / 0.4),
-    inset 0 1px 0 hsl(0 0% 100% / 0.35),
-    inset 0 -20px 40px hsl(0 0% 0% / 0.15);
+    0 24px 48px -18px hsl(0 0% 0% / 0.55),
+    inset 0 1px 0 hsl(0 0% 100% / 0.22),
+    inset 0 -18px 34px hsl(0 0% 0% / 0.35);
   overflow: hidden;
 }
 .tp-glass::before {
   content: "";
   position: absolute;
-  inset: -40%;
-  background: radial-gradient(circle at 30% 25%, hsl(var(--primary-bright) / 0.55), transparent 55%);
-  filter: blur(30px);
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, hsl(142 82% 44% / 0.26), transparent 68%);
   pointer-events: none;
+  z-index: 0;
 }
 .tp-glass::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, hsl(0 0% 100% / 0.18) 0%, transparent 45%);
+  background: linear-gradient(170deg, hsl(0 0% 100% / 0.14) 0%, transparent 42%);
   pointer-events: none;
+  z-index: 3;
 }
-.tp-glass-orb {
+.tp-glass-flutes {
   position: absolute;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, hsl(var(--primary-bright) / 0.9), hsl(var(--primary-bright) / 0.2) 60%, transparent 75%);
-  filter: blur(2px);
-  z-index: 0;
-}
-.tp-glass-icon {
-  position: relative;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(167, 243, 208, 0.14) 0px,
+    rgba(110, 231, 183, 0.08) 2px,
+    rgba(6, 46, 31, 0.18) 8px,
+    rgba(1, 14, 9, 0.56) 19px,
+    rgba(0, 8, 5, 0.72) 23px
+  );
+  mix-blend-mode: normal;
+  pointer-events: none;
   z-index: 1;
-  width: 92px;
-  height: 92px;
-  color: hsl(0 0% 100%);
-  filter: drop-shadow(0 4px 12px hsl(0 0% 0% / 0.4));
 }
-
-/* Planning variant — three layered glass cards */
-.tp-glass--planning .tp-glass-card {
+.tp-glass-glow {
   position: absolute;
-  width: 120px;
-  height: 150px;
-  border-radius: 16px;
-  background: linear-gradient(150deg, hsl(0 0% 100% / 0.28), hsl(0 0% 100% / 0.08));
-  border: 1px solid hsl(0 0% 100% / 0.3);
-  box-shadow: 0 8px 24px -6px hsl(0 0% 0% / 0.35);
-  backdrop-filter: blur(8px);
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(var(--primary-bright) / 0.34) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
 }
-.tp-glass--planning .tp-glass-card--1 { transform: translate(-32px, 14px) rotate(-10deg); z-index: 1; }
-.tp-glass--planning .tp-glass-card--2 { transform: translate(0, -8px) rotate(2deg); z-index: 2; }
-.tp-glass--planning .tp-glass-card--3 { transform: translate(32px, 14px) rotate(10deg); z-index: 3; }
+.tp-glass-emblem {
+  position: relative;
+  z-index: 2;
+  width: 138px;
+  height: 138px;
+  display: block;
+}
 
-/* Per-step glow tints */
-.tp-glass--diagnosis::before { background: radial-gradient(circle at 30% 25%, hsl(170 70% 55% / 0.55), transparent 55%); }
-.tp-glass--planning::before  { background: radial-gradient(circle at 30% 25%, hsl(150 70% 55% / 0.5),  transparent 55%); }
-.tp-glass--surgery::before   { background: radial-gradient(circle at 30% 25%, hsl(140 75% 55% / 0.55), transparent 55%); }
-.tp-glass--recovery::before  { background: radial-gradient(circle at 30% 25%, hsl(135 75% 50% / 0.55), transparent 55%); }
+/* Per-step radial depth tints inside dark-emerald fluted sheet */
+.tp-glass--diagnosis { background: linear-gradient(155deg, #063729 0%, #032018 54%, #02140e 100%); }
+.tp-glass--planning  { background: linear-gradient(155deg, #083d25 0%, #042415 54%, #02150c 100%); }
+.tp-glass--surgery   { background: linear-gradient(155deg, #06352b 0%, #031f1a 54%, #021210 100%); }
+.tp-glass--recovery  { background: linear-gradient(155deg, #073922 0%, #031e13 54%, #02110b 100%); }
+.tp-glass--diagnosis::before { background: radial-gradient(circle at 50% 48%, hsl(160 78% 45% / 0.28), transparent 68%); }
+.tp-glass--planning::before  { background: radial-gradient(circle at 50% 48%, hsl(146 80% 44% / 0.28), transparent 68%); }
+.tp-glass--surgery::before   { background: radial-gradient(circle at 50% 48%, hsl(154 78% 44% / 0.28), transparent 68%); }
+.tp-glass--recovery::before  { background: radial-gradient(circle at 50% 48%, hsl(136 82% 44% / 0.28), transparent 68%); }
 
 /* ── Mobile: no sticky, no rail ── */
 @media (max-width: 899px) {
@@ -4368,39 +4577,64 @@
   color: hsl(0 0% 100%);
 }
 .arefin .organ-tooltip-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 4px;
   padding: 6px 11px;
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
-  color: hsl(0 0% 100%);
-  background: hsl(var(--primary-bright) / 0.92);
-  border: 1px solid hsl(var(--primary-bright));
-  border-radius: 7px;
+  color: #ffffff;
+  background: transparent;
+  background-clip: padding-box;
+  border: 1.5px solid #ffffff;
+  border-radius: 5px;
   letter-spacing: 0.01em;
   text-decoration: none;
-  box-shadow: 2px 2px 0 0 hsl(var(--primary-darker) / 0.3);
-  transition: background 180ms ease, border-color 180ms ease, color 180ms ease,
-              box-shadow 180ms ease;
+  box-shadow: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* Direct hover/focus on the CTA itself — gives clear feedback when the
-   cursor is on the button (independent of the orb's hover state). */
+.arefin .organ-tooltip-cta::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: hsl(var(--primary-bright));
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: -1;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+/* Direct hover/focus on the CTA itself — left-to-right green wipe with high-contrast black text. */
 .arefin .organ-tooltip-cta:hover,
 .arefin .organ-tooltip-cta:focus-visible {
-  background: hsl(var(--primary-darker));
-  border-color: hsl(var(--primary-darker));
-  color: hsl(0 0% 100%);
-  box-shadow: 4px 4px 0 0 hsl(var(--primary-darker) / 0.6);
+  background: transparent;
+  border-color: hsl(var(--primary-bright));
+  color: #000000;
+  box-shadow: none;
+}
+.arefin .organ-tooltip-cta:hover::before,
+.arefin .organ-tooltip-cta:focus-visible::before {
+  transform: scaleX(1);
 }
 .arefin .organ-orb:hover .organ-tooltip-cta,
 .arefin .organ-orb:focus-visible .organ-tooltip-cta {
-  background: hsl(var(--primary-bright));
+  background: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: none;
+}
+.arefin .organ-orb:hover .organ-tooltip-cta:hover,
+.arefin .organ-orb:focus-visible .organ-tooltip-cta:hover,
+.arefin .organ-orb:hover .organ-tooltip-cta:focus-visible,
+.arefin .organ-orb:focus-visible .organ-tooltip-cta:focus-visible {
   border-color: hsl(var(--primary-bright));
-  color: hsl(0 0% 100%);
-  box-shadow: 2px 2px 0 0 hsl(var(--primary-darker) / 0.35);
+  color: #000000;
 }
 
 /* CTA label variants — desktop shows full label, mobile shows short label.
@@ -4969,4 +5203,363 @@ html body.is-debug-organ-gap .arefin .organ-orb .organ-orb-img {
 @media (prefers-reduced-motion: reduce) {
   .heading-wipe { transition: none; }
 }
+
+/* =========================================================================
+   Site-Wide CTA Button Design System — 5px border-radius + L-to-R wipe fill
+   ========================================================================= */
+.arefin .hero-cta-primary,
+.arefin .hero-cta-secondary,
+.arefin.dark .hero-cta-primary,
+.arefin.dark .hero-cta-primary.is-green,
+.arefin.dark .hero-cta-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 5px;
+  background-clip: padding-box;
+  box-shadow: none;
+  text-shadow: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.arefin .hero-cta-primary .hero-cta-label,
+.arefin .hero-cta-primary .hero-cta-icon,
+.arefin .hero-cta-primary .hero-cta-icon-sm,
+.arefin .hero-cta-primary > svg,
+.arefin .hero-cta-secondary .hero-cta-label,
+.arefin .hero-cta-secondary .hero-cta-icon,
+.arefin .hero-cta-secondary .hero-cta-icon-sm,
+.arefin .hero-cta-secondary > svg {
+  position: relative;
+  z-index: 1;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.arefin .hero-cta-primary::before,
+.arefin .hero-cta-secondary::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: -1;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* 1A. Primary Outline-to-Fill CTA (Dark surfaces — default in .arefin.dark)
+       Resting: transparent + crisp 1.5px white border & text -> Hover: wipes brand green with black text/icon */
+.arefin.dark .hero-cta-primary,
+.arefin.dark .hero-cta-primary.is-green,
+.arefin.dark .hero-cta-group-wipe .hero-cta-primary,
+.arefin.dark .hero-cta-group-wipe .hero-cta-primary.is-green {
+  background: transparent;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  text-shadow: none;
+}
+.arefin.dark .hero-cta-primary .hero-cta-icon,
+.arefin.dark .hero-cta-primary > svg,
+.arefin.dark .hero-cta-primary.is-green .hero-cta-icon,
+.arefin.dark .hero-cta-primary.is-green > svg {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+.arefin .hero-cta-primary::before,
+.arefin .hero-cta-primary.is-green::before {
+  background: hsl(var(--primary-bright));
+}
+.arefin.dark .hero-cta-primary:hover,
+.arefin.dark .hero-cta-primary:focus-visible,
+.arefin.dark .hero-cta-primary.is-green:hover,
+.arefin.dark .hero-cta-primary.is-green:focus-visible,
+.arefin.dark .hero-cta-group-wipe .hero-cta-primary:hover,
+.arefin.dark .hero-cta-group-wipe .hero-cta-primary:focus-visible,
+.arefin.dark .hero-cta-group-wipe .hero-cta-primary.is-green:hover,
+.arefin.dark .hero-cta-group-wipe .hero-cta-primary.is-green:focus-visible {
+  background: transparent;
+  border-color: hsl(var(--primary-bright));
+  color: #000000;
+  text-shadow: none;
+  box-shadow: none;
+}
+.arefin.dark .hero-cta-primary:hover .hero-cta-icon,
+.arefin.dark .hero-cta-primary:hover > svg,
+.arefin.dark .hero-cta-primary:focus-visible .hero-cta-icon,
+.arefin.dark .hero-cta-primary:focus-visible > svg,
+.arefin.dark .hero-cta-primary.is-green:hover .hero-cta-icon,
+.arefin.dark .hero-cta-primary.is-green:hover > svg,
+.arefin.dark .hero-cta-primary.is-green:focus-visible .hero-cta-icon,
+.arefin.dark .hero-cta-primary.is-green:focus-visible > svg {
+  color: #000000;
+  stroke: #000000;
+}
+
+/* 1B. Primary Outline-to-Fill CTA (Light surfaces — .arefin:not(.dark), .arefin-mint-band, or light .contact-form-card)
+       Resting: transparent + crisp 1.5px dark-green border & text -> Hover: wipes brand green with black text/icon */
+.arefin:not(.dark) .hero-cta-primary,
+.arefin:not(.dark) .hero-cta-primary.is-green,
+.arefin.dark .arefin-mint-band .hero-cta-primary,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green,
+.arefin .contact-form-card .hero-cta-primary,
+.arefin .contact-form-card .hero-cta-primary.is-green {
+  background: transparent;
+  border: 1.5px solid hsl(var(--primary-darker));
+  color: hsl(var(--primary-darker));
+  text-shadow: none;
+}
+.arefin:not(.dark) .hero-cta-primary .hero-cta-icon,
+.arefin:not(.dark) .hero-cta-primary > svg,
+.arefin:not(.dark) .hero-cta-primary.is-green .hero-cta-icon,
+.arefin:not(.dark) .hero-cta-primary.is-green > svg,
+.arefin.dark .arefin-mint-band .hero-cta-primary .hero-cta-icon,
+.arefin.dark .arefin-mint-band .hero-cta-primary > svg,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green .hero-cta-icon,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green > svg,
+.arefin .contact-form-card .hero-cta-primary .hero-cta-icon,
+.arefin .contact-form-card .hero-cta-primary > svg,
+.arefin .contact-form-card .hero-cta-primary.is-green .hero-cta-icon,
+.arefin .contact-form-card .hero-cta-primary.is-green > svg {
+  color: hsl(var(--primary-darker));
+  stroke: hsl(var(--primary-darker));
+}
+.arefin:not(.dark) .hero-cta-primary:hover,
+.arefin:not(.dark) .hero-cta-primary:focus-visible,
+.arefin:not(.dark) .hero-cta-primary.is-green:hover,
+.arefin:not(.dark) .hero-cta-primary.is-green:focus-visible,
+.arefin.dark .arefin-mint-band .hero-cta-primary:hover,
+.arefin.dark .arefin-mint-band .hero-cta-primary:focus-visible,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green:hover,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green:focus-visible,
+.arefin .contact-form-card .hero-cta-primary:hover,
+.arefin .contact-form-card .hero-cta-primary:focus-visible,
+.arefin .contact-form-card .hero-cta-primary.is-green:hover,
+.arefin .contact-form-card .hero-cta-primary.is-green:focus-visible {
+  background: transparent;
+  border-color: hsl(var(--primary-bright));
+  color: #000000;
+  text-shadow: none;
+  box-shadow: none;
+}
+.arefin:not(.dark) .hero-cta-primary:hover .hero-cta-icon,
+.arefin:not(.dark) .hero-cta-primary:hover > svg,
+.arefin:not(.dark) .hero-cta-primary:focus-visible .hero-cta-icon,
+.arefin:not(.dark) .hero-cta-primary:focus-visible > svg,
+.arefin:not(.dark) .hero-cta-primary.is-green:hover .hero-cta-icon,
+.arefin:not(.dark) .hero-cta-primary.is-green:hover > svg,
+.arefin:not(.dark) .hero-cta-primary.is-green:focus-visible .hero-cta-icon,
+.arefin:not(.dark) .hero-cta-primary.is-green:focus-visible > svg,
+.arefin.dark .arefin-mint-band .hero-cta-primary:hover .hero-cta-icon,
+.arefin.dark .arefin-mint-band .hero-cta-primary:hover > svg,
+.arefin.dark .arefin-mint-band .hero-cta-primary:focus-visible .hero-cta-icon,
+.arefin.dark .arefin-mint-band .hero-cta-primary:focus-visible > svg,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green:hover .hero-cta-icon,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green:hover > svg,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green:focus-visible .hero-cta-icon,
+.arefin.dark .arefin-mint-band .hero-cta-primary.is-green:focus-visible > svg,
+.arefin .contact-form-card .hero-cta-primary:hover .hero-cta-icon,
+.arefin .contact-form-card .hero-cta-primary:hover > svg,
+.arefin .contact-form-card .hero-cta-primary:focus-visible .hero-cta-icon,
+.arefin .contact-form-card .hero-cta-primary:focus-visible > svg,
+.arefin .contact-form-card .hero-cta-primary.is-green:hover .hero-cta-icon,
+.arefin .contact-form-card .hero-cta-primary.is-green:hover > svg,
+.arefin .contact-form-card .hero-cta-primary.is-green:focus-visible .hero-cta-icon,
+.arefin .contact-form-card .hero-cta-primary.is-green:focus-visible > svg {
+  color: #000000;
+  stroke: #000000;
+}
+
+/* 2A. Secondary Solid-to-Green CTA (Dark surfaces — .arefin.dark)
+       Resting: white background + black text/icon -> Hover: edge-to-edge green wipe with white text/icon */
+.arefin.dark .hero-cta-secondary,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary {
+  background: #ffffff;
+  border: none;
+  color: #000000;
+  text-shadow: none;
+}
+.arefin.dark .hero-cta-secondary .hero-cta-icon-sm,
+.arefin.dark .hero-cta-secondary svg,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary .hero-cta-icon-sm,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary svg {
+  color: #000000;
+  stroke: #000000;
+}
+.arefin .hero-cta-secondary::before {
+  inset: -1px;
+  background: hsl(var(--arefin-cta-green, var(--primary-darker)));
+}
+.arefin.dark .hero-cta-secondary:hover,
+.arefin.dark .hero-cta-secondary:focus-visible,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary:hover,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary:focus-visible {
+  background: #ffffff;
+  border: none;
+  color: #ffffff;
+  text-shadow: none;
+  box-shadow: none;
+}
+.arefin.dark .hero-cta-secondary:hover .hero-cta-icon-sm,
+.arefin.dark .hero-cta-secondary:hover svg,
+.arefin.dark .hero-cta-secondary:focus-visible .hero-cta-icon-sm,
+.arefin.dark .hero-cta-secondary:focus-visible svg,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary:hover .hero-cta-icon-sm,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary:hover svg,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary:focus-visible .hero-cta-icon-sm,
+.arefin.dark .hero-cta-group-wipe .hero-cta-secondary:focus-visible svg {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+/* 2B. Secondary Solid-to-Green CTA (Light surfaces — .arefin:not(.dark) or .arefin-mint-band)
+       Resting: clean light card surface + dark border/text -> Hover: edge-to-edge green wipe with white text/icon */
+.arefin:not(.dark) .hero-cta-secondary,
+.arefin.dark .arefin-mint-band .hero-cta-secondary {
+  background: #ffffff;
+  border: 1.5px solid hsl(150 20% 18% / 0.3);
+  color: #0a0a0a;
+  text-shadow: none;
+}
+.arefin:not(.dark) .hero-cta-secondary .hero-cta-icon-sm,
+.arefin:not(.dark) .hero-cta-secondary svg,
+.arefin.dark .arefin-mint-band .hero-cta-secondary .hero-cta-icon-sm,
+.arefin.dark .arefin-mint-band .hero-cta-secondary svg {
+  color: #0a0a0a;
+  stroke: #0a0a0a;
+}
+.arefin:not(.dark) .hero-cta-secondary::before,
+.arefin.dark .arefin-mint-band .hero-cta-secondary::before {
+  inset: -2px;
+  background: hsl(var(--primary-darker));
+}
+.arefin:not(.dark) .hero-cta-secondary:hover,
+.arefin:not(.dark) .hero-cta-secondary:focus-visible,
+.arefin.dark .arefin-mint-band .hero-cta-secondary:hover,
+.arefin.dark .arefin-mint-band .hero-cta-secondary:focus-visible {
+  background: #ffffff;
+  border-color: hsl(var(--primary-darker));
+  color: #ffffff;
+  text-shadow: none;
+  box-shadow: none;
+}
+.arefin:not(.dark) .hero-cta-secondary:hover .hero-cta-icon-sm,
+.arefin:not(.dark) .hero-cta-secondary:hover svg,
+.arefin:not(.dark) .hero-cta-secondary:focus-visible .hero-cta-icon-sm,
+.arefin:not(.dark) .hero-cta-secondary:focus-visible svg,
+.arefin.dark .arefin-mint-band .hero-cta-secondary:hover .hero-cta-icon-sm,
+.arefin.dark .arefin-mint-band .hero-cta-secondary:hover svg,
+.arefin.dark .arefin-mint-band .hero-cta-secondary:focus-visible .hero-cta-icon-sm,
+.arefin.dark .arefin-mint-band .hero-cta-secondary:focus-visible svg {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+.arefin .hero-cta-primary:hover::before,
+.arefin .hero-cta-primary:focus-visible::before,
+.arefin .hero-cta-secondary:hover::before,
+.arefin .hero-cta-secondary:focus-visible::before {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arefin .hero-cta-primary,
+  .arefin .hero-cta-secondary,
+  .arefin .hero-cta-primary .hero-cta-label,
+  .arefin .hero-cta-primary .hero-cta-icon,
+  .arefin .hero-cta-primary .hero-cta-icon-sm,
+  .arefin .hero-cta-primary > svg,
+  .arefin .hero-cta-secondary .hero-cta-label,
+  .arefin .hero-cta-secondary .hero-cta-icon,
+  .arefin .hero-cta-secondary .hero-cta-icon-sm,
+  .arefin .hero-cta-secondary > svg,
+  .arefin .hero-cta-primary::before,
+  .arefin .hero-cta-secondary::before,
+  .sss-cta,
+  .sss-cta > svg,
+  .sss-cta::before,
+  .arefin .organ-tooltip-cta,
+  .arefin .organ-tooltip-cta::before {
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   Site-Wide Card Clamping (3-4 lines) & Interactive "See More / See Less"
+   ========================================================================= */
+.arefin .arefin-card-expand-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.arefin .arefin-card-clamp {
+  margin-bottom: 0;
+  flex: 0 0 auto !important;
+  width: 100%;
+}
+.arefin .arefin-card-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.arefin .arefin-card-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.arefin .arefin-card-clamp.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.arefin .arefin-card-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  color: hsl(var(--primary-bright));
+  transition: color 200ms ease, opacity 200ms ease;
+}
+.arefin .arefin-card-toggle.is-light-surface,
+.arefin:not(.dark) .arefin-card-toggle.is-dark-surface {
+  color: hsl(var(--primary-darker));
+}
+.arefin .arefin-card-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.arefin .arefin-card-toggle.is-dark-surface:hover {
+  color: #4ade80;
+}
+.arefin .arefin-card-toggle.is-light-surface:hover,
+.arefin:not(.dark) .arefin-card-toggle.is-dark-surface:hover {
+  color: #056b10;
+}
+.arefin .arefin-card-toggle:focus-visible {
+  outline: 2px solid hsl(var(--primary-bright));
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.arefin .arefin-card-toggle-icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.arefin .arefin-card-toggle-icon.is-open {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arefin .arefin-card-toggle,
+  .arefin .arefin-card-toggle-icon {
+    transition: none;
+  }
+}
+
 

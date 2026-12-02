@@ -645,26 +645,51 @@ const GalleryDark = () => {
         @media (min-width: 640px) {
           .gallery-lightbox-caption { margin-top: 12px; font-size: 0.875rem; }
         }
-        .gallery-lightbox-details {
+        .arefin .gallery-lightbox-details {
+          position: relative;
+          overflow: hidden;
+          isolation: isolate;
+          background-clip: padding-box;
           display: inline-flex;
           align-items: center;
+          flex-shrink: 0;
           gap: 6px;
           margin-top: 12px;
-          padding: 8px 16px;
+          padding: 9px 18px;
           color: #fff;
-          background: hsl(var(--primary-bright) / 0.18);
-          border: 1px solid hsl(var(--primary-bright) / 0.55);
-          border-radius: 999px;
+          background: transparent;
+          border: 1.5px solid #ffffff;
+          border-radius: 5px;
           font-size: 0.8125rem;
           font-weight: 600;
           letter-spacing: 0.01em;
           text-decoration: none;
-          transition: background 200ms, border-color 200ms, color 200ms;
+          transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .gallery-lightbox-details:hover {
-          background: hsl(var(--primary-bright) / 0.32);
+        .arefin .gallery-lightbox-details::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 0%;
+          height: 100%;
+          background: hsl(var(--primary-bright));
+          z-index: -1;
+          transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .arefin .gallery-lightbox-details:hover,
+        .arefin.dark .gallery-lightbox-details:hover,
+        .arefin .gallery-lightbox-details:focus-visible,
+        .arefin.dark .gallery-lightbox-details:focus-visible {
           border-color: hsl(var(--primary-bright));
-          color: #fff;
+          color: #000000;
+          text-shadow: none;
+        }
+        .arefin .gallery-lightbox-details:hover::before,
+        .arefin.dark .gallery-lightbox-details:hover::before,
+        .arefin .gallery-lightbox-details:focus-visible::before,
+        .arefin.dark .gallery-lightbox-details:focus-visible::before {
+          width: 100%;
         }
         .gallery-lightbox-close {
           position: absolute;

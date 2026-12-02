@@ -28,6 +28,7 @@ import { getFaqsBySlugs } from "@/data/faqRegistry";
 import { MEGA_SERVICES, MEGA_PHONE_HREF, MEGA_PHONE_DISPLAY } from "@/data/menu";
 import { appointmentSchema, isOtherConcern, sendAppointmentRequest } from "@/lib/appointmentRequest";
 import { Reveal } from "@/hooks/useScrollReveal";
+import { ExpandableCardText } from "@/components/arefin/ExpandableCardText";
 import darkLogo from "@/assets/dr-arefin-logo-dark.webp";
 import portrait from "@/assets/dr-arefin-liver-doctor-real.webp";
 
@@ -307,9 +308,17 @@ const FirstInBangladesh = () => {
             {PAIN_CARDS.map((card, i) => (
               <Reveal key={card.title} delay={i * 100}>
                 <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 px-7 py-8">
-                  <card.icon className="mb-5 h-8 w-8 text-primary-light" aria-hidden />
-                  <h3 className="font-heading text-lg font-semibold">{card.title}</h3>
-                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-foreground/75">{card.body}</p>
+                  <div className="mb-3.5 flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15">
+                      <card.icon className="h-5 w-5 text-primary-light" aria-hidden />
+                    </span>
+                    <h3 className="font-heading text-lg font-semibold leading-snug">{card.title}</h3>
+                  </div>
+                  <div className="flex-1">
+                    <ExpandableCardText className="text-[15px] leading-relaxed text-foreground/75" lines={3} tone="dark">
+                      {card.body}
+                    </ExpandableCardText>
+                  </div>
                   <p className="mt-5 border-t border-white/10 pt-4 text-sm font-medium text-primary-light">
                     Here, you start with a message — not a queue.
                   </p>
@@ -591,17 +600,25 @@ const FirstInBangladesh = () => {
             <Reveal delay={200}>
               <div className="space-y-4">
                 <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-6">
-                  <MapPin className="mb-3 h-6 w-6 text-primary-light" aria-hidden />
-                  <h3 className="font-heading text-base font-semibold">Chamber</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-foreground/75">
+                  <div className="mb-2.5 flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15">
+                      <MapPin className="h-5 w-5 text-primary-light" aria-hidden />
+                    </span>
+                    <h3 className="font-heading text-base font-semibold leading-snug">Chamber</h3>
+                  </div>
+                  <ExpandableCardText className="text-[15px] leading-relaxed text-foreground/75" lines={3} tone="dark">
                     Popular Medical College Hospital, House 25, Road 2, Dhanmondi, Dhaka 1205.
                     Visits run on scheduled afternoons and evenings.
-                  </p>
+                  </ExpandableCardText>
                 </div>
                 <a href={MEGA_PHONE_HREF} className="block rounded-2xl border border-white/10 bg-white/5 px-6 py-6 no-underline transition-colors hover:border-primary-light/60" title={`Call Dr. Arefin on ${MEGA_PHONE_DISPLAY}`}>
-                  <Phone className="mb-3 h-6 w-6 text-primary-light" aria-hidden />
-                  <h3 className="font-heading text-base font-semibold text-foreground">Call the chamber</h3>
-                  <p className="mt-1.5 text-[15px] text-foreground/75">{MEGA_PHONE_DISPLAY}</p>
+                  <div className="mb-2.5 flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15">
+                      <Phone className="h-5 w-5 text-primary-light" aria-hidden />
+                    </span>
+                    <h3 className="font-heading text-base font-semibold leading-snug text-foreground">Call the chamber</h3>
+                  </div>
+                  <p className="text-[15px] text-foreground/75">{MEGA_PHONE_DISPLAY}</p>
                 </a>
                 <a
                   href={WHATSAPP_HREF}
@@ -610,16 +627,24 @@ const FirstInBangladesh = () => {
                   className="block rounded-2xl border border-white/10 bg-white/5 px-6 py-6 no-underline transition-colors hover:border-primary-light/60"
                   title="Chat with Dr. Arefin's office on WhatsApp"
                 >
-                  <MessageCircle className="mb-3 h-6 w-6 text-primary-light" aria-hidden />
-                  <h3 className="font-heading text-base font-semibold text-foreground">WhatsApp</h3>
-                  <p className="mt-1.5 text-[15px] text-foreground/75">
+                  <div className="mb-2.5 flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15">
+                      <MessageCircle className="h-5 w-5 text-primary-light" aria-hidden />
+                    </span>
+                    <h3 className="font-heading text-base font-semibold leading-snug text-foreground">WhatsApp</h3>
+                  </div>
+                  <p className="text-[15px] text-foreground/75">
                     Message the office directly — reports, questions, or booking a slot.
                   </p>
                 </a>
                 <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-6">
-                  <Clock className="mb-3 h-6 w-6 text-primary-light" aria-hidden />
-                  <h3 className="font-heading text-base font-semibold">Book an appointment</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-foreground/75">
+                  <div className="mb-2.5 flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15">
+                      <Clock className="h-5 w-5 text-primary-light" aria-hidden />
+                    </span>
+                    <h3 className="font-heading text-base font-semibold leading-snug">Book an appointment</h3>
+                  </div>
+                  <p className="text-[15px] leading-relaxed text-foreground/75">
                     Prefer the full booking page?{" "}
                     <a href="https://client.rasia.pro/best-gallblader-book-appointment" title="Contact Dr. Arefin — book an appointment in Dhanmondi, Dhaka">
                       <strong>Book an appointment here</strong>

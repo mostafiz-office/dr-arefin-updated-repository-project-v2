@@ -26,6 +26,7 @@ import TestimonialsSection from "@/components/arefin/TestimonialsSection";
 import TreatmentProcessSticky from "@/components/arefin/TreatmentProcessSticky";
 import FAQAccordion from "@/components/arefin/FAQAccordion";
 import MentorshipCarousel from "@/components/arefin/MentorshipCarousel";
+import { ExpandableCardText } from "@/components/arefin/ExpandableCardText";
 
 /**
  * Mentorship — Dark version
@@ -300,15 +301,19 @@ const MentorshipDark = () => {
             ariaLabel="Who can join the mentorship program — slides"
             renderCard={(a) => (
               <article className="mentor-card arefin-card-hover p-5 sm:p-6 md:p-7 rounded-2xl h-full flex flex-col">
-                <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/15 mb-5">
-                  <a.icon className="h-6 w-6 text-primary-light" />
-                </span>
-                <h3 className="mentor-card-title text-fluid-h4 font-semibold mb-3">
-                  <Link to={a.titleHref} title={a.titleAlt} className="mentor-card-title-link">{a.title}</Link>
-                </h3>
-                <p
-                  className="mentor-card-desc text-base leading-relaxed flex-1"
-                  dangerouslySetInnerHTML={{ __html: a.body }}
+                <div className="flex items-center gap-3.5 mb-3.5">
+                  <span className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/15">
+                    <a.icon className="h-5 w-5 text-primary-light" aria-hidden="true" />
+                  </span>
+                  <h3 className="mentor-card-title text-fluid-h4 font-semibold leading-snug">
+                    <Link to={a.titleHref} title={a.titleAlt} className="mentor-card-title-link">{a.title}</Link>
+                  </h3>
+                </div>
+                <ExpandableCardText
+                  className="mentor-card-desc text-base leading-relaxed"
+                  lines={3}
+                  tone="dark"
+                  html={a.body}
                 />
               </article>
             )}
@@ -344,15 +349,19 @@ const MentorshipDark = () => {
             {learnings.map((l, i) => (
               <Reveal key={l.title} delay={i * 100} className="h-full">
                 <article className="mentor-card mentor-learn-card arefin-card-hover p-5 sm:p-6 md:p-7 rounded-2xl h-full flex flex-col">
-                  <span className="mentor-learn-icon-wrap inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/15 mb-5">
-                    <l.icon className="mentor-learn-icon h-6 w-6 text-primary-light" />
-                  </span>
-                  <h3 className="mentor-card-title text-fluid-h4 font-semibold mb-3">
-                    <Link to={l.titleHref} title={l.titleAlt} className="mentor-card-title-link">{l.title}</Link>
-                  </h3>
-                  <p
-                    className="mentor-card-desc text-base leading-relaxed flex-1"
-                    dangerouslySetInnerHTML={{ __html: l.body }}
+                  <div className="flex items-center gap-3.5 mb-3.5">
+                    <span className="mentor-learn-icon-wrap shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/15">
+                      <l.icon className="mentor-learn-icon h-5 w-5 text-primary-light" aria-hidden="true" />
+                    </span>
+                    <h3 className="mentor-card-title text-fluid-h4 font-semibold leading-snug">
+                      <Link to={l.titleHref} title={l.titleAlt} className="mentor-card-title-link">{l.title}</Link>
+                    </h3>
+                  </div>
+                  <ExpandableCardText
+                    className="mentor-card-desc text-base leading-relaxed"
+                    lines={3}
+                    tone="light"
+                    html={l.body}
                   />
                 </article>
               </Reveal>
@@ -383,15 +392,19 @@ const MentorshipDark = () => {
             ariaLabel="Your mentorship journey"
             renderCard={(c) => (
               <article className="mentor-dark-card p-5 sm:p-6 md:p-7 rounded-2xl h-full flex flex-col">
-                <span className="mentor-dark-icon inline-flex items-center justify-center w-12 h-12 rounded-xl mb-5">
-                  <c.icon className="h-6 w-6" />
-                </span>
-                <h3 className="mentor-dark-title text-fluid-h4 font-semibold mb-3">
-                  <Link to={c.titleHref} title={c.titleAlt} className="mentor-dark-title-link">{c.title}</Link>
-                </h3>
-                <p
-                  className="mentor-dark-body text-base leading-relaxed flex-1"
-                  dangerouslySetInnerHTML={{ __html: c.body }}
+                <div className="flex items-center gap-3.5 mb-3.5">
+                  <span className="mentor-dark-icon shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl">
+                    <c.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mentor-dark-title text-fluid-h4 font-semibold leading-snug">
+                    <Link to={c.titleHref} title={c.titleAlt} className="mentor-dark-title-link">{c.title}</Link>
+                  </h3>
+                </div>
+                <ExpandableCardText
+                  className="mentor-dark-body text-base leading-relaxed"
+                  lines={3}
+                  tone="dark"
+                  html={c.body}
                 />
               </article>
             )}
@@ -428,15 +441,19 @@ const MentorshipDark = () => {
             ariaLabel="Why train with Dr. Arefin — slides"
             renderCard={(r) => (
               <article className="mentor-card mentor-reason-card arefin-card-hover p-5 sm:p-6 md:p-7 rounded-2xl h-full flex flex-col">
-                <span className="mentor-reason-icon-wrap inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/15 mb-5">
-                  <r.icon className="mentor-reason-icon h-6 w-6 text-primary-light" />
-                </span>
-                <h3 className="mentor-card-title text-fluid-h4 font-semibold mb-3">
-                  <Link to={r.titleHref} title={r.titleAlt} className="mentor-card-title-link">{r.title}</Link>
-                </h3>
-                <p
-                  className="mentor-card-desc text-base leading-relaxed flex-1"
-                  dangerouslySetInnerHTML={{ __html: r.body }}
+                <div className="flex items-center gap-3.5 mb-3.5">
+                  <span className="mentor-reason-icon-wrap shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/15">
+                    <r.icon className="mentor-reason-icon h-5 w-5 text-primary-light" aria-hidden="true" />
+                  </span>
+                  <h3 className="mentor-card-title text-fluid-h4 font-semibold leading-snug">
+                    <Link to={r.titleHref} title={r.titleAlt} className="mentor-card-title-link">{r.title}</Link>
+                  </h3>
+                </div>
+                <ExpandableCardText
+                  className="mentor-card-desc text-base leading-relaxed"
+                  lines={3}
+                  tone="light"
+                  html={r.body}
                 />
               </article>
             )}
