@@ -351,10 +351,14 @@ const GalleryImageDetailDark = () => {
         .arefin .gid-pager-link {
           position: relative; overflow: hidden; isolation: isolate; background-clip: padding-box;
           display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-          border-radius: 5px; border: 1.5px solid hsl(0 0% 100% / 0.35);
-          background: transparent; color: hsl(var(--foreground));
+          border-radius: 5px; border: 1.5px solid #15BC39;
+          background: transparent; color: #15BC39;
           text-decoration: none; font-size: 0.9rem; font-weight: 600;
           transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .arefin .gid-pager-link > svg, .arefin.dark .gid-pager-link > svg {
+          color: #15BC39; stroke: #15BC39;
+          transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .arefin .gid-pager-link::before {
           content: ""; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
@@ -364,6 +368,10 @@ const GalleryImageDetailDark = () => {
         .arefin .gid-pager-link:hover, .arefin.dark .gid-pager-link:hover,
         .arefin .gid-pager-link:focus-visible, .arefin.dark .gid-pager-link:focus-visible {
           border-color: hsl(var(--primary-bright)); color: #000000; text-shadow: none;
+        }
+        .arefin .gid-pager-link:hover > svg, .arefin.dark .gid-pager-link:hover > svg,
+        .arefin .gid-pager-link:focus-visible > svg, .arefin.dark .gid-pager-link:focus-visible > svg {
+          color: #000000; stroke: #000000;
         }
         .arefin .gid-pager-link:hover::before, .arefin.dark .gid-pager-link:hover::before,
         .arefin .gid-pager-link:focus-visible::before, .arefin.dark .gid-pager-link:focus-visible::before { width: 100%; }

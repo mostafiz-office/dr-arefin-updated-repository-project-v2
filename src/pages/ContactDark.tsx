@@ -729,13 +729,13 @@ const ContactDark = () => {
         .arefin .contact-select option { background: hsl(0 0% 10%); color: hsl(0 0% 96%); }
         .arefin .contact-textarea { resize: vertical; min-height: 120px; }
 
-        /* Submit button inside dark .contact-form card — dark-surface 5px L-to-R green wipe (overrides outer mint-band tokens) */
+        /* Submit button inside dark .contact-form card — dark-surface 5px #15BC39 outline -> L-to-R green wipe */
         .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn {
           gap: 0.5rem;
           background: transparent;
-          border: 1.5px solid #ffffff;
+          border: 1.5px solid #15BC39;
           border-radius: 5px;
-          color: #ffffff;
+          color: #15BC39;
         }
         .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn::before {
           background: hsl(var(--primary-bright));
@@ -747,12 +747,14 @@ const ContactDark = () => {
           color: #000000;
         }
         .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn svg {
-          color: #ffffff;
-          transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 240ms ease;
+          color: #15BC39;
+          stroke: #15BC39;
+          transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 240ms ease;
         }
         .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn:hover:not(:disabled) svg,
         .arefin.dark .arefin-mint-band .contact-form .hero-cta-primary.contact-submit-btn:focus-visible:not(:disabled) svg {
           color: #000000;
+          stroke: #000000;
           transform: translateX(2px);
         }
         .arefin .contact-submit-btn:focus-visible {

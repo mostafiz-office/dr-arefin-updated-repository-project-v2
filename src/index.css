@@ -922,15 +922,15 @@
   .arefin-mega-rail-item:hover .arefin-mega-icon,
   .arefin-mega-rail-item:focus-visible .arefin-mega-icon,
   .arefin-mega-rail-item[data-active="true"] .arefin-mega-icon {
-    color: #111827;
+    color: hsl(var(--primary-bright));
     background-color: #c8cbd0;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   .arefin-mega-rail-item:hover .arefin-mega-icon svg,
   .arefin-mega-rail-item:focus-visible .arefin-mega-icon svg,
   .arefin-mega-rail-item[data-active="true"] .arefin-mega-icon svg {
-    color: #111827;
-    stroke: #111827;
+    color: hsl(var(--primary-bright));
+    stroke: hsl(var(--primary-bright));
     transition: stroke 0.3s ease, color 0.3s ease;
   }
   .arefin-mega-rail-footer {
@@ -1720,13 +1720,13 @@
   .arefin-trust-strip-btn-primary,
   .arefin.dark .arefin-trust-strip-btn-primary {
     background: transparent;
-    border-color: hsl(var(--primary-darker));
-    color: hsl(var(--primary-darker));
+    border-color: #15BC39;
+    color: #15BC39;
   }
   .arefin-trust-strip-btn-primary > svg,
   .arefin.dark .arefin-trust-strip-btn-primary > svg {
-    color: hsl(var(--primary-darker));
-    stroke: hsl(var(--primary-darker));
+    color: #15BC39;
+    stroke: #15BC39;
   }
   .arefin-trust-strip-btn-primary::before {
     background: hsl(var(--primary-bright));
@@ -4588,10 +4588,10 @@
   font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
-  color: #ffffff;
+  color: #15BC39;
   background: transparent;
   background-clip: padding-box;
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid #15BC39;
   border-radius: 5px;
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -4625,8 +4625,8 @@
 .arefin .organ-orb:hover .organ-tooltip-cta,
 .arefin .organ-orb:focus-visible .organ-tooltip-cta {
   background: transparent;
-  border-color: #ffffff;
-  color: #ffffff;
+  border-color: #15BC39;
+  color: #15BC39;
   box-shadow: none;
 }
 .arefin .organ-orb:hover .organ-tooltip-cta:hover,
@@ -5247,22 +5247,22 @@ html body.is-debug-organ-gap .arefin .organ-orb .organ-orb-img {
 }
 
 /* 1A. Primary Outline-to-Fill CTA (Dark surfaces — default in .arefin.dark)
-       Resting: transparent + crisp 1.5px white border & text -> Hover: wipes brand green with black text/icon */
+       Resting: transparent + crisp 1.5px #15BC39 border, text & icon -> Hover: wipes brand green with black text/icon */
 .arefin.dark .hero-cta-primary,
 .arefin.dark .hero-cta-primary.is-green,
 .arefin.dark .hero-cta-group-wipe .hero-cta-primary,
 .arefin.dark .hero-cta-group-wipe .hero-cta-primary.is-green {
   background: transparent;
-  border: 1.5px solid #ffffff;
-  color: #ffffff;
+  border: 1.5px solid #15BC39;
+  color: #15BC39;
   text-shadow: none;
 }
 .arefin.dark .hero-cta-primary .hero-cta-icon,
 .arefin.dark .hero-cta-primary > svg,
 .arefin.dark .hero-cta-primary.is-green .hero-cta-icon,
 .arefin.dark .hero-cta-primary.is-green > svg {
-  color: #ffffff;
-  stroke: #ffffff;
+  color: #15BC39;
+  stroke: #15BC39;
 }
 .arefin .hero-cta-primary::before,
 .arefin .hero-cta-primary.is-green::before {
@@ -5295,7 +5295,7 @@ html body.is-debug-organ-gap .arefin .organ-orb .organ-orb-img {
 }
 
 /* 1B. Primary Outline-to-Fill CTA (Light surfaces — .arefin:not(.dark), .arefin-mint-band, or light .contact-form-card)
-       Resting: transparent + crisp 1.5px dark-green border & text -> Hover: wipes brand green with black text/icon */
+       Resting: transparent + crisp 1.5px #15BC39 border, text & icon -> Hover: wipes brand green with black text/icon */
 .arefin:not(.dark) .hero-cta-primary,
 .arefin:not(.dark) .hero-cta-primary.is-green,
 .arefin.dark .arefin-mint-band .hero-cta-primary,
@@ -5303,8 +5303,8 @@ html body.is-debug-organ-gap .arefin .organ-orb .organ-orb-img {
 .arefin .contact-form-card .hero-cta-primary,
 .arefin .contact-form-card .hero-cta-primary.is-green {
   background: transparent;
-  border: 1.5px solid hsl(var(--primary-darker));
-  color: hsl(var(--primary-darker));
+  border: 1.5px solid #15BC39;
+  color: #15BC39;
   text-shadow: none;
 }
 .arefin:not(.dark) .hero-cta-primary .hero-cta-icon,
@@ -5319,8 +5319,8 @@ html body.is-debug-organ-gap .arefin .organ-orb .organ-orb-img {
 .arefin .contact-form-card .hero-cta-primary > svg,
 .arefin .contact-form-card .hero-cta-primary.is-green .hero-cta-icon,
 .arefin .contact-form-card .hero-cta-primary.is-green > svg {
-  color: hsl(var(--primary-darker));
-  stroke: hsl(var(--primary-darker));
+  color: #15BC39;
+  stroke: #15BC39;
 }
 .arefin:not(.dark) .hero-cta-primary:hover,
 .arefin:not(.dark) .hero-cta-primary:focus-visible,

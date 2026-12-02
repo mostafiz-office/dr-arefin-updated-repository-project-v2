@@ -331,11 +331,15 @@ const HomeMobileHeroV1 = () => {
           transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .arefin .hmh-v1-cta-primary {
-          background: transparent; color: hsl(var(--primary-darker));
-          border: 1.5px solid hsl(var(--primary-darker));
+          background: transparent; color: #15BC39;
+          border: 1.5px solid #15BC39;
         }
         .arefin.dark .hmh-v1-cta-primary {
-          color: #ffffff; border-color: #ffffff;
+          color: #15BC39; border-color: #15BC39;
+        }
+        .arefin .hmh-v1-cta-primary > svg,
+        .arefin.dark .hmh-v1-cta-primary > svg {
+          color: #15BC39; stroke: #15BC39;
         }
         .arefin .hmh-v1-cta-primary::before { background: hsl(var(--primary-bright)); }
         .arefin .hmh-v1-cta-primary:hover,

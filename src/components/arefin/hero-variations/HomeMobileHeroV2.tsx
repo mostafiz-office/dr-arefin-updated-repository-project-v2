@@ -168,10 +168,12 @@ const HomeMobileHeroV2 = () => {
         }
         .arefin .hmh-v2-cta-primary {
           background: transparent;
-          color: hsl(var(--primary-darker));
-          border: 1.5px solid hsl(var(--primary-darker));
+          color: #15BC39;
+          border: 1.5px solid #15BC39;
         }
-        .arefin.dark .hmh-v2-cta-primary { color: #ffffff; border-color: #ffffff; }
+        .arefin.dark .hmh-v2-cta-primary { color: #15BC39; border-color: #15BC39; }
+        .arefin .hmh-v2-cta-primary > svg,
+        .arefin.dark .hmh-v2-cta-primary > svg { color: #15BC39; stroke: #15BC39; }
         .arefin .hmh-v2-cta-primary::before { background: hsl(var(--primary-bright)); }
         .arefin .hmh-v2-cta-primary:hover,
         .arefin.dark .hmh-v2-cta-primary:hover,

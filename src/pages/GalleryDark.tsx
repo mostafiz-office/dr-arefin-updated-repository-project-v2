@@ -656,15 +656,21 @@ const GalleryDark = () => {
           gap: 6px;
           margin-top: 12px;
           padding: 9px 18px;
-          color: #fff;
+          color: #15BC39;
           background: transparent;
-          border: 1.5px solid #ffffff;
+          border: 1.5px solid #15BC39;
           border-radius: 5px;
           font-size: 0.8125rem;
           font-weight: 600;
           letter-spacing: 0.01em;
           text-decoration: none;
           transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .arefin .gallery-lightbox-details > svg,
+        .arefin.dark .gallery-lightbox-details > svg {
+          color: #15BC39;
+          stroke: #15BC39;
+          transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .arefin .gallery-lightbox-details::before {
           content: "";
@@ -684,6 +690,13 @@ const GalleryDark = () => {
           border-color: hsl(var(--primary-bright));
           color: #000000;
           text-shadow: none;
+        }
+        .arefin .gallery-lightbox-details:hover > svg,
+        .arefin.dark .gallery-lightbox-details:hover > svg,
+        .arefin .gallery-lightbox-details:focus-visible > svg,
+        .arefin.dark .gallery-lightbox-details:focus-visible > svg {
+          color: #000000;
+          stroke: #000000;
         }
         .arefin .gallery-lightbox-details:hover::before,
         .arefin.dark .gallery-lightbox-details:hover::before,
