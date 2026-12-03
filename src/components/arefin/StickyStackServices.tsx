@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Reveal } from "@/hooks/useScrollReveal";
 import { useYouTubeUploads } from "@/hooks/useYouTubeUploads";
 
@@ -402,10 +402,82 @@ function buildVideoMap(
 
 const StickyStackServices = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const wrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [coveredCards, setCoveredCards] = useState<boolean[]>(() => cards.map(() => false));
   const { videos } = useYouTubeUploads(15);
 
   /* Map each card index → videoId (keyword match + fallback) */
   const cardVideoIds = buildVideoMap(cards, videos);
+
+  /* Compute true unpinned scrollY offset where card `index` sits at the front uncovered */
+  const scrollToCard = useCallback((index: number) => {
+    const stack = stackRef.current;
+    if (!stack) return;
+    const stackDocTop = stack.getBoundingClientRect().top + window.scrollY;
+    let y = stackDocTop;
+    for (let k = 0; k < index; k++) {
+      const w = wrapperRefs.current[k];
+      if (!w) continue;
+      const mb = parseFloat(getComputedStyle(w).marginBottom) || 0;
+      y += w.offsetHeight + mb;
+    }
+    const stickyTop = FIRST_STICKY_TOP + index * CARD_OFFSET;
+    const targetY = Math.max(0, Math.round(y - stickyTop));
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  }, []);
+
+  /* Track which stacked cards are currently overlapped/peeking behind a later card */
+  useEffect(() => {
+    let rafId: number | null = null;
+    const updateCovered = () => {
+      rafId = null;
+      const next = cards.map((_, i) => {
+        if (i >= cards.length - 1) return false;
+        const cur = wrapperRefs.current[i];
+        const nxt = wrapperRefs.current[i + 1];
+        if (!cur || !nxt) return false;
+        return nxt.getBoundingClientRect().top < cur.getBoundingClientRect().bottom - 12;
+      });
+      setCoveredCards((prev) =>
+        prev.length === next.length && prev.every((v, idx) => v === next[idx]) ? prev : next,
+      );
+    };
+    const onScrollOrResize = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateCovered);
+    };
+    updateCovered();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, []);
+
+  const handleCardClick = useCallback(
+    (e: MouseEvent<HTMLElement>, index: number) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const isCovered = coveredCards[index];
+      // Always preserve CTA button, video flip/play controls, and inline description links
+      if (target.closest(".sss-cta, button, .sss-desc-link, .sss-flip, iframe")) {
+        return;
+      }
+      // If clicking a link inside a currently active (uncovered) card, let it navigate normally
+      if (!isCovered && target.closest("a")) {
+        return;
+      }
+      // When peeking/stacked behind another card (or clicking non-link card surface), scroll cleanly to bring card `index` to front
+      if (target.closest("a")) {
+        e.preventDefault();
+      }
+      scrollToCard(index);
+    },
+    [coveredCards, scrollToCard],
+  );
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -464,17 +536,26 @@ const StickyStackServices = () => {
           </Reveal>
         </div>
 
-        <div className="sss-stack">
+        <div className="sss-stack" ref={stackRef}>
           {cards.map((card, i) => (
             <div
               key={card.slug + i}
+              ref={(el) => {
+                wrapperRefs.current[i] = el;
+              }}
               className="sss-sticky-wrapper"
               style={{
                 ["--sss-top" as string]: `${FIRST_STICKY_TOP + i * CARD_OFFSET}px`,
                 zIndex: i + 1,
               }}
             >
-              <article className="sss-card" data-step={i + 1}>
+              <article
+                className="sss-card"
+                data-step={i + 1}
+                data-stacked={coveredCards[i] ? "true" : undefined}
+                title={coveredCards[i] ? `Scroll to ${card.title}` : undefined}
+                onClick={(e) => handleCardClick(e, i)}
+              >
                 <div className="sss-card-content">
                   <Link to={linkTo(card.slug)} className="sss-category-link">
                     <span className="sss-category">{card.category}</span>
